@@ -1,0 +1,91 @@
+{
+  "eventTitle": "2024 Oaks Day",
+  "eventDate": "May 3, 2024",
+  "generatedAt": "2024-05-03T10:00:00.000Z",
+  "races": [
+    {
+      "raceNumber": 5,
+      "raceName": "La Troiene Dirt Route",
+      "surface": "dirt",
+      "distance": "route",
+      "aHorses": [4],
+      "bHorses": [5, 6],
+      "cHorses": [],
+      "winBet": 4,
+      "longshot": null,
+      "notes": "Chalk ridden short field. No longshots to endorse."
+    },
+    {
+      "raceNumber": 6,
+      "raceName": "Unbridled Sydney Turf Sprint",
+      "surface": "turf",
+      "distance": "sprint",
+      "aHorses": [5, 10, 2],
+      "bHorses": [9, 3],
+      "cHorses": [],
+      "winBet": 5,
+      "longshot": 10,
+      "notes": "2 is very fast but also an extremely large bounce candidate here off an unthinkably fast fig in last race. Bet this race 2 different ways if you want; 2 will either win or likely bounce out completely."
+    },
+    {
+      "raceNumber": 7,
+      "raceName": "Alysheba Dirt Route",
+      "surface": "dirt",
+      "distance": "route",
+      "aHorses": [3],
+      "bHorses": [4, 10],
+      "cHorses": [2, 1, 5],
+      "winBet": 3,
+      "longshot": 4,
+      "notes": "Very likely winner here as chalk, should love mud just fine. 4 may be overlooked and has buried figs that fit well here."
+    },
+    {
+      "raceNumber": 8,
+      "raceName": "Modesty Turf Route",
+      "surface": "turf",
+      "distance": "route",
+      "aHorses": [10, 5],
+      "bHorses": [9, 6],
+      "cHorses": [1, 11, 4],
+      "winBet": 10,
+      "longshot": 5,
+      "notes": "Chance to catch a price here if handicapping is worth anything on this wet turf course, which it often isn't. Be careful with these turf races and expect random and unexplainable results."
+    },
+    {
+      "raceNumber": 9,
+      "raceName": "8Belles Dirt Sprint",
+      "surface": "dirt",
+      "distance": "sprint",
+      "aHorses": [11, 9, 7],
+      "bHorses": [1, 5, 6, 10],
+      "cHorses": [],
+      "winBet": 11,
+      "longshot": 9,
+      "notes": "Tough call here with sprinting fillies who rarely run two good races in a row; expect some bounces and some potential big prices. Questionable mud pedigrees too, spread big in this race."
+    },
+    {
+      "raceNumber": 10,
+      "raceName": "Edgewood Turf Route",
+      "surface": "turf",
+      "distance": "route",
+      "aHorses": [5, 4, 9],
+      "bHorses": [1, 10],
+      "cHorses": [11, 3],
+      "winBet": 5,
+      "longshot": 5,
+      "notes": "Wet turf likely to provide really random results here but will try my best. Very strong preference for the A horses here; 5 is a legit longshot with a very good turf mare, who may turn the tables on the 4 here this time. Respect breeding and Prat on the 9, who will be likely favorite."
+    },
+    {
+      "raceNumber": 11,
+      "raceName": "KY Oaks",
+      "surface": "dirt",
+      "distance": "route",
+      "aHorses": [13, 5],
+      "bHorses": [8],
+      "cHorses": [12, 15, 11, 4],
+      "winBet": 13,
+      "longshot": 4,
+      "notes": "Strong preference for one of the two A horses here, both have been training exceptionally and should like a muddy race track just fine. If early speed is holding on the mud a horse like 15 moves up; however, with rain stopping in the morning the track could be drying out and heavy, which is more open to closers like 5 and 8."
+    }
+  ]
+}

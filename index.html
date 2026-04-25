@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Treadcap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1B6B3A;
+    --green-light: #2a8f51;
+    --green-dark: #0f4223;
+    --gold: #C8A84B;
+    --gold-light: #e8c86b;
+    --cream: #F5F0E8;
+    --cream-dark: #EAE3D5;
+    --text-dark: #1a1209;
+    --text-muted: #6B5E45;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.12);
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* ── HEADER ── */
+  .app-header {
+    background: var(--green-dark);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 10px;
+  }
+
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .header-icon { font-size: 20px; opacity: 0.7; }
+
+  /* ── CONTEXT SELECTOR ── */
+  .context-bar {
+    background: #0f3d24;
+    padding: 7px 16px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .context-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .context-select {
+    flex: 1;
+    background-color: rgba(255,255,255,0.08);
+    border: 1px solid rgba(200,168,75,0.3);
+    border-radius: 6px;
+    color: var(--gold-light);
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 28px 5px 10px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C8A84B'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    cursor: pointer;
+  }
+
+  .context-select:focus { outline: none; border-color: var(--gold); }
+
+  .context-select option { background: #1a3a28; color: #f0e8d0; }
+
+  /* ── EVENT BANNER ── */
+  .event-banner {
+    background: var(--green);
+    padding: 7px 16px 8px;
+    border-top: 1px solid rgba(200,168,75,0.3);
+  }
+
+  .event-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .event-date {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--cream-dark);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .filter-bar::-webkit-scrollbar { display: none; }
+
+  .filter-chip {
+    flex-shrink: 0;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: 1.5px solid rgba(0,0,0,0.12);
+    background: white;
+    color: var(--text-muted);
+    transition: all 0.15s;
+  }
+
+  .filter-chip.active {
+    background: var(--green-dark);
+    color: var(--gold);
+    border-color: var(--green-dark);
+  }
+
+  /* ── RACE LIST ── */
+  .race-list {
+    padding: 12px 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ── RACE CARD ── */
+  .race-card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+    animation: cardIn 0.25s ease both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .race-card:nth-child(1) { animation-delay: 0.05s; }
+  .race-card:nth-child(2) { animation-delay: 0.10s; }
+  .race-card:nth-child(3) { animation-delay: 0.15s; }
+  .race-card:nth-child(4) { animation-delay: 0.20s; }
+  .race-card:nth-child(5) { animation-delay: 0.25s; }
+  .race-card:nth-child(6) { animation-delay: 0.30s; }
+  .race-card:nth-child(7) { animation-delay: 0.35s; }
+
+  .race-header {
+    display: flex;
+    align-items: stretch;
+    min-height: 52px;
+  }
+
+  .race-num-block {
+    width: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--green-dark);
+    flex-shrink: 0;
+  }
+
+  .race-num-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+  }
+
+  .race-num-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .race-info {
+    flex: 1;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .race-name {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.2;
+  }
+
+  .race-meta { display: flex; gap: 6px; align-items: center; }
+
+  .surface-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .surface-dirt  { background: #f5e6c8; color: #7a4f10; }
+  .surface-turf  { background: #d4eadb; color: #1B6B3A; }
+  .surface-synth { background: #dde4f0; color: #3a4f72; }
+
+  .distance-badge {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ── PICKS SECTION ── */
+  .picks-section {
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--cream-dark);
+    background: #fafaf8;
+  }
+
+  .tier-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 7px;
+    flex-wrap: wrap;
+  }
+
+  .tier-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    min-width: 14px;
+    text-align: center;
+  }
+
+  .tier-a .tier-label { color: #1a1a6e; }
+  .tier-b .tier-label { color: var(--green); }
+  .tier-c .tier-label { color: var(--text-muted); }
+
+  .tier-divider {
+    width: 1px;
+    height: 16px;
+    background: rgba(0,0,0,0.12);
+    flex-shrink: 0;
+  }
+
+  .horses-wrap { display: flex; gap: 5px; flex-wrap: wrap; }
+
+  /* ── HORSE NUMBER BADGE ── */
+  .horse-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .tier-a .horse-num::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    opacity: 0.35;
+  }
+
+  /* ── WIN / LONGSHOT BLOCK ── */
+  .special-picks {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+  }
+
+  .special-pick {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 8px;
+  }
+
+  .special-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .special-pick .horse-num { width: 26px; height: 26px; font-size: 12px; }
+
+  /* ── NOTES ── */
+  .race-notes {
+    margin: 0 12px 12px;
+    padding: 9px 11px;
+    background: var(--cream);
+    border-radius: 8px;
+    border-left: 3px solid var(--gold);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  /* ── LEGEND ── */
+  .legend-card {
+    margin: 12px 12px 0;
+    background: white;
+    border-radius: var(--radius);
+    padding: 14px 14px 16px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .legend-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px 4px;
+  }
+
+  .legend-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .legend-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* ── LOADING / EMPTY ── */
+  .loading {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-muted);
+  }
+
+  .spinner {
+    width: 32px; height: 32px;
+    border: 3px solid rgba(0,0,0,0.1);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .empty-state { text-align: center; padding: 60px 24px; color: var(--text-muted); }
+  .empty-icon  { font-size: 48px; margin-bottom: 16px; }
+  .empty-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; margin-bottom: 8px; }
+  .empty-sub   { font-size: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="logo-mark">
+      <span class="logo-text">Treadcap</span>
+    </div>
+    <span class="header-icon">🏇</span>
+  </div>
+  <div class="context-bar">
+    <span class="context-label">Card</span>
+    <select class="context-select" id="contextSelect">
+      <option value="">Loading...</option>
+    </select>
+  </div>
+  <div class="event-banner">
+    <div class="event-title" id="eventTitle"></div>
+    <div class="event-date"  id="eventDate"></div>
+  </div>
+</header>
+
+<div class="filter-bar" id="filterBar">
+  <button class="filter-chip active" data-filter="all">All Races</button>
+</div>
+
+<div id="content">
+  <div class="loading">
+    <div class="spinner"></div>
+    <div>Loading race card...</div>
+  </div>
+</div>
+
+<script>
+// ── SILK COLORS (posts 1-20) ─────────────────────────────────────────────────
+const SILKS = {
+  1:  { bg: '#CC2222', text: '#ffffff' },
+  2:  { bg: '#E8E8E8', text: '#1a1a1a', border: '#aaa' },
+  3:  { bg: '#1a4fc4', text: '#ffffff' },
+  4:  { bg: '#FFE600', text: '#1a1a1a' },
+  5:  { bg: '#2e8b2e', text: '#ffffff' },
+  6:  { bg: '#1a1a1a', text: '#E8B800' },
+  7:  { bg: '#E87820', text: '#1a1a1a' },
+  8:  { bg: '#CC1899', text: '#1a1a1a' },
+  9:  { bg: '#18A8A8', text: '#1a1a1a' },
+  10: { bg: '#6D3A9C', text: '#ffffff' },
+  11: { bg: '#909090', text: '#8B1A1A' },
+  12: { bg: '#8BC34A', text: '#1a1a1a' },
+  13: { bg: '#3E1F0A', text: '#ffffff' },
+  14: { bg: '#6B1020', text: '#8B6914' },
+  15: { bg: '#D0D0D0', text: '#1a1a1a' },
+  16: { bg: '#00C8C8', text: '#8B6914' },
+  17: { bg: '#1045A0', text: '#ffffff' },
+  18: { bg: '#1B5E20', text: '#E8B800' },
+  19: { bg: '#444444', text: '#8B1A1A' },
+  20: { bg: '#E8508A', text: '#E8B800' }
+};
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function hexToRgb(hex) {
+  const h = hex.replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c+c).join('') : h;
+  return [parseInt(full.slice(0,2),16), parseInt(full.slice(2,4),16), parseInt(full.slice(4,6),16)];
+}
+
+function silkStyle(num) {
+  const s = SILKS[num] || { bg: '#888', text: '#fff' };
+  let style = `background:${s.bg};color:${s.text};`;
+  if (s.border) style += `border:1.5px solid ${s.border};`;
+  return style;
+}
+
+function silkTint(num) {
+  const s = SILKS[num] || { bg: '#888', text: '#fff' };
+  const [r,g,b] = hexToRgb(s.bg);
+  return {
+    bg:     `rgba(${r},${g},${b},0.13)`,
+    border: `rgba(${r},${g},${b},0.35)`,
+    label:  s.bg
+  };
+}
+
+function horseEl(num, extraClass='') {
+  return `<div class="horse-num ${extraClass}" style="${silkStyle(num)}" title="Post ${num}">${num}</div>`;
+}
+
+// ── RENDER ───────────────────────────────────────────────────────────────────
+function renderRaces(data, filter='all') {
+  let races = data.races;
+  if (filter !== 'all') races = races.filter(r => r.surface === filter);
+  if (!races.length) {
+    return `<div class="empty-state">
+      <div class="empty-icon">🏁</div>
+      <div class="empty-title">No Races Found</div>
+      <div class="empty-sub">No ${filter} races in this card.</div>
+    </div>`;
+  }
+  return `<div class="race-list">${races.map(renderRaceCard).join('')}${renderLegend()}</div>`;
+}
+
+function renderRaceCard(race) {
+  const surfaceName = race.surface.charAt(0).toUpperCase() + race.surface.slice(1);
+
+  const tierA = race.aHorses.length
+    ? `<div class="tier-row tier-a">
+        <span class="tier-label">A</span><div class="tier-divider"></div>
+        <div class="horses-wrap">${race.aHorses.map(n => horseEl(n)).join('')}</div>
+       </div>` : '';
+
+  const tierB = race.bHorses.length
+    ? `<div class="tier-row tier-b">
+        <span class="tier-label">B</span><div class="tier-divider"></div>
+        <div class="horses-wrap">${race.bHorses.map(n => horseEl(n)).join('')}</div>
+       </div>` : '';
+
+  const tierC = race.cHorses.length
+    ? `<div class="tier-row tier-c">
+        <span class="tier-label">C</span><div class="tier-divider"></div>
+        <div class="horses-wrap">${race.cHorses.map(n => horseEl(n)).join('')}</div>
+       </div>` : '';
+
+  const winTint = race.winBet   ? silkTint(race.winBet)   : null;
+  const lsTint  = race.longshot ? silkTint(race.longshot) : null;
+
+  const winBlock = race.winBet
+    ? `<div class="special-pick" style="background:${winTint.bg};border:1px solid ${winTint.border};">
+        ${horseEl(race.winBet)}
+        <div>
+          <div class="special-label" style="color:${winTint.label};">Win Bet</div>
+          <div style="font-size:11px;color:#777;">Post ${race.winBet}</div>
+        </div>
+       </div>` : '';
+
+  const lsBlock = race.longshot
+    ? `<div class="special-pick" style="background:${lsTint.bg};border:1px solid ${lsTint.border};">
+        ${horseEl(race.longshot)}
+        <div>
+          <div class="special-label" style="color:${lsTint.label};">Longshot</div>
+          <div style="font-size:11px;color:#777;">Post ${race.longshot}</div>
+        </div>
+       </div>` : '';
+
+  const specialRow = (winBlock || lsBlock)
+    ? `<div class="special-picks">${winBlock}${lsBlock}</div>` : '';
+
+  const distBadge = race.distance
+    ? `<span class="distance-badge">${race.distance.charAt(0).toUpperCase()+race.distance.slice(1)}</span>` : '';
+
+  const notes = race.notes
+    ? `<div class="race-notes">${race.notes}</div>` : '';
+
+  return `
+  <div class="race-card">
+    <div class="race-header">
+      <div class="race-num-block">
+        <span class="race-num-label">Race</span>
+        <span class="race-num-value">${race.raceNumber}</span>
+      </div>
+      <div class="race-info">
+        <div class="race-name">${race.raceName}</div>
+        <div class="race-meta">
+          <span class="surface-badge surface-${race.surface}">${surfaceName}</span>
+          ${distBadge}
+        </div>
+      </div>
+    </div>
+    <div class="picks-section">${tierA}${tierB}${tierC}${specialRow}</div>
+    ${notes}
+  </div>`;
+}
+
+function renderLegend() {
+  const items = Array.from({length:20},(_,i)=>i+1).map(n => {
+    const s = SILKS[n] || {bg:'#888',text:'#fff'};
+    let style = `background:${s.bg};color:${s.text};`;
+    if (s.border) style += `border:1.5px solid ${s.border};`;
+    return `<div class="legend-item"><div class="legend-badge" style="${style}">${n}</div></div>`;
+  }).join('');
+  return `<div class="legend-card">
+    <div class="legend-title">Post Position Colors</div>
+    <div class="legend-grid">${items}</div>
+  </div>`;
+}
+
+// ── FILTER BAR ────────────────────────────────────────────────────────────────
+function buildFilterBar(data) {
+  const surfaces = [...new Set(data.races.map(r => r.surface))];
+  const bar = document.getElementById('filterBar');
+  surfaces.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-chip';
+    btn.dataset.filter = s;
+    btn.textContent = s.charAt(0).toUpperCase() + s.slice(1);
+    bar.appendChild(btn);
+  });
+  bar.addEventListener('click', e => {
+    const chip = e.target.closest('.filter-chip');
+    if (!chip) return;
+    bar.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    document.getElementById('content').innerHTML = renderRaces(window._treadcapData, chip.dataset.filter);
+  });
+}
+
+// ── CONTEXT SELECTOR ─────────────────────────────────────────────────────────
+function buildContextSelector(manifest) {
+  const sel = document.getElementById('contextSelect');
+  sel.innerHTML = '';
+  manifest.forEach((entry, i) => {
+    const opt = document.createElement('option');
+    opt.value = entry.file;
+    opt.textContent = entry.label;
+    if (i === 0) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener('change', () => loadCard(sel.value));
+}
+
+// ── DATA ──────────────────────────────────────────────────────────────────────
+function getDemoData() {
+  return {
+    eventTitle: "2024 Oaks Day",
+    eventDate: "May 3, 2024",
+    generatedAt: "2024-05-03T10:00:00.000Z",
+    races: [
+      {
+        raceNumber: 5, raceName: "La Troiene Dirt Route", surface: "dirt", distance: "route",
+        aHorses: [4], bHorses: [5,6], cHorses: [], winBet: 4, longshot: null,
+        notes: "Chalk ridden short field. No longshots to endorse."
+      },
+      {
+        raceNumber: 6, raceName: "Unbridled Sydney Turf Sprint", surface: "turf", distance: "sprint",
+        aHorses: [5,10,2], bHorses: [9,3], cHorses: [], winBet: 5, longshot: 10,
+        notes: "2 is very fast but also an extremely large bounce candidate here off an unthinkably fast fig in last race. Bet this race 2 different ways if you want; 2 will either win or likely bounce out completely."
+      },
+      {
+        raceNumber: 7, raceName: "Alysheba Dirt Route", surface: "dirt", distance: "route",
+        aHorses: [3], bHorses: [4,10], cHorses: [2,1,5], winBet: 3, longshot: 4,
+        notes: "Very likely winner here as chalk, should love mud just fine. 4 may be overlooked and has buried figs that fit well here."
+      },
+      {
+        raceNumber: 8, raceName: "Modesty Turf Route", surface: "turf", distance: "route",
+        aHorses: [10,5], bHorses: [9,6], cHorses: [1,11,4], winBet: 10, longshot: 5,
+        notes: "Chance to catch a price here if handicapping is worth anything on this wet turf course, which it often isn't. Be careful with these turf races and expect random and unexplainable results."
+      },
+      {
+        raceNumber: 9, raceName: "8Belles Dirt Sprint", surface: "dirt", distance: "sprint",
+        aHorses: [11,9,7], bHorses: [1,5,6,10], cHorses: [], winBet: 11, longshot: 9,
+        notes: "Tough call here with sprinting fillies who rarely run two good races in a row; expect some bounces here and some potential big prices. Questionable mud pedigrees too, spread big in this race."
+      },
+      {
+        raceNumber: 10, raceName: "Edgewood Turf Route", surface: "turf", distance: "route",
+        aHorses: [5,4,9], bHorses: [1,10], cHorses: [11,3], winBet: 5, longshot: 5,
+        notes: "Wet turf likely to provide really random results here but will try my best. Very strong preference for the A horses here; 5 is a legit longshot with a very good turf mare, who may turn the tables on the 4 here this time. Respect breeding and Prat on the 9, who will be likely favorite. 1 could hang around in tri after trying to steal."
+      },
+      {
+        raceNumber: 11, raceName: "KY Oaks", surface: "dirt", distance: "route",
+        aHorses: [13,5], bHorses: [8], cHorses: [12,15,11,4], winBet: 13, longshot: 4,
+        notes: "Strong preference for one of the two A horses here, both have been training exceptionally and should like a muddy race track just fine. If early speed is holding on the mud a horse like 15 moves up; however, with rain stopping in the morning the track could be drying out and heavy, which is more open to closers like 5 and 8. I will only be using 5, 8, 13 on my multi day Oaks/Derby wagers."
+      }
+    ]
+  };
+}
+
+// ── LOAD CARD ─────────────────────────────────────────────────────────────────
+async function loadCard(fileUrl) {
+  document.getElementById('content').innerHTML = `<div class="loading"><div class="spinner"></div><div>Loading race card...</div></div>`;
+  const bar = document.getElementById('filterBar');
+  bar.innerHTML = '<button class="filter-chip active" data-filter="all">All Races</button>';
+
+  let data;
+  try {
+    const res = await fetch(fileUrl);
+    if (!res.ok) throw new Error('not found');
+    data = await res.json();
+  } catch {
+    data = getDemoData();
+  }
+
+  window._treadcapData = data;
+  document.getElementById('eventTitle').textContent = data.eventTitle;
+  document.getElementById('eventDate').textContent  = data.eventDate;
+  buildFilterBar(data);
+  document.getElementById('content').innerHTML = renderRaces(data);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+async function init() {
+  const params = new URLSearchParams(location.search);
+  const src = params.get('src');
+  if (src) {
+    buildContextSelector([{ file: src, label: 'Live Feed', date: '' }]);
+    loadCard(src);
+    return;
+  }
+
+  let manifest;
+  try {
+    const res = await fetch('data/manifest.json');
+    if (!res.ok) throw new Error();
+    manifest = await res.json();
+  } catch {
+    manifest = [{ file: 'data/2024-oaks-day.json', label: '2024 Oaks Day', date: '2024-05-03' }];
+  }
+
+  buildContextSelector(manifest);
+  loadCard(manifest[0].file);
+}
+
+init();
+</script>
+</body>
+</html>
