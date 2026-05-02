@@ -157,6 +157,20 @@
     border-color: var(--green-dark);
   }
 
+  .grid-chip {
+    margin-left: auto;
+    border-color: var(--gold);
+    color: var(--text-dark);
+    letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+
+  .grid-chip.active {
+    background: var(--gold);
+    color: var(--green-dark);
+    border-color: var(--gold);
+  }
+
   /* ── RACE LIST ── */
   .race-list {
     padding: 12px 12px 0;
@@ -425,6 +439,106 @@
   .empty-icon  { font-size: 48px; margin-bottom: 16px; }
   .empty-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; margin-bottom: 8px; }
   .empty-sub   { font-size: 14px; line-height: 1.5; }
+
+  /* ── GRID VIEW ── */
+  .grid-list {
+    padding: 10px 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .grid-row {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.07);
+    display: flex;
+    align-items: center;
+    padding: 5px 8px;
+    gap: 6px;
+    animation: cardIn 0.2s ease both;
+    min-height: 38px;
+    overflow: hidden;
+  }
+
+  .grid-row:nth-child(1)  { animation-delay: 0.03s; }
+  .grid-row:nth-child(2)  { animation-delay: 0.06s; }
+  .grid-row:nth-child(3)  { animation-delay: 0.09s; }
+  .grid-row:nth-child(4)  { animation-delay: 0.12s; }
+  .grid-row:nth-child(5)  { animation-delay: 0.15s; }
+  .grid-row:nth-child(6)  { animation-delay: 0.18s; }
+  .grid-row:nth-child(7)  { animation-delay: 0.21s; }
+  .grid-row:nth-child(8)  { animation-delay: 0.24s; }
+  .grid-row:nth-child(9)  { animation-delay: 0.27s; }
+  .grid-row:nth-child(10) { animation-delay: 0.30s; }
+
+  .grid-race-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--gold);
+    background: var(--green-dark);
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .grid-divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(0,0,0,0.1);
+    flex-shrink: 0;
+  }
+
+  .grid-tier-label {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    width: 10px;
+  }
+
+  .grid-tier-label.a { color: #1a1a6e; }
+  .grid-tier-label.b { color: var(--green); }
+  .grid-tier-label.c { color: var(--text-muted); }
+
+  .grid-horses {
+    display: flex;
+    gap: 3px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .grid-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .grid-surface {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 2px 5px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
 </style>
 </head>
 <body>
@@ -610,6 +724,44 @@ function renderLegend() {
   </div>`;
 }
 
+
+// ── GRID VIEW ─────────────────────────────────────────────────────────────────
+function renderGrid(data) {
+  const rows = data.races.map(race => {
+    const aHorses = race.aHorses.map(n => gridNum(n)).join('');
+    const bHorses = race.bHorses.map(n => gridNum(n)).join('');
+    const cHorses = race.cHorses.map(n => gridNum(n)).join('');
+
+    const aBlock = race.aHorses.length
+      ? `<span class="grid-tier-label a">A</span><div class="grid-horses">${aHorses}</div>` : '';
+    const bBlock = race.bHorses.length
+      ? `<span class="grid-tier-label b">B</span><div class="grid-horses">${bHorses}</div>` : '';
+    const cBlock = race.cHorses.length
+      ? `<span class="grid-tier-label c">C</span><div class="grid-horses">${cHorses}</div>` : '';
+
+    const surfaceColor = race.surface === 'turf' ? 'surface-turf' : race.surface === 'dirt' ? 'surface-dirt' : 'surface-synth';
+    const surfaceLabel = race.surface.charAt(0).toUpperCase();
+
+    return `<div class="grid-row">
+      <div class="grid-race-num">${race.raceNumber}</div>
+      <div class="grid-divider"></div>
+      ${aBlock}
+      ${bBlock ? '<div class="grid-divider"></div>' + bBlock : ''}
+      ${cBlock ? '<div class="grid-divider"></div>' + cBlock : ''}
+      <span class="grid-surface ${surfaceColor}">${surfaceLabel}</span>
+    </div>`;
+  }).join('');
+
+  return `<div class="grid-list">${rows}</div>`;
+}
+
+function gridNum(num) {
+  const s = SILKS[num] || { bg: '#888', text: '#fff' };
+  let style = `background:${s.bg};color:${s.text};`;
+  if (s.border) style += `border:1px solid ${s.border};`;
+  return `<div class="grid-num" style="${style}" title="Post ${num}">${num}</div>`;
+}
+
 // ── FILTER BAR ────────────────────────────────────────────────────────────────
 function buildFilterBar(data) {
   const surfaces = [...new Set(data.races.map(r => r.surface))];
@@ -621,12 +773,25 @@ function buildFilterBar(data) {
     btn.textContent = s.charAt(0).toUpperCase() + s.slice(1);
     bar.appendChild(btn);
   });
+
+  // Always add GRID chip at the end
+  const gridBtn = document.createElement('button');
+  gridBtn.className = 'filter-chip grid-chip';
+  gridBtn.dataset.filter = 'grid';
+  gridBtn.textContent = 'Grid';
+  bar.appendChild(gridBtn);
+
   bar.addEventListener('click', e => {
     const chip = e.target.closest('.filter-chip');
     if (!chip) return;
     bar.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
     chip.classList.add('active');
-    document.getElementById('content').innerHTML = renderRaces(window._treadcapData, chip.dataset.filter);
+    const filter = chip.dataset.filter;
+    if (filter === 'grid') {
+      document.getElementById('content').innerHTML = renderGrid(window._treadcapData);
+    } else {
+      document.getElementById('content').innerHTML = renderRaces(window._treadcapData, filter);
+    }
   });
 }
 
