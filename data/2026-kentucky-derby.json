@@ -1,0 +1,146 @@
+{
+  "eventTitle": "2026 Kentucky Derby",
+  "eventDate": "May 2, 2026",
+  "generatedAt": "2026-05-02T10:00:00.000Z",
+  "races": [
+    {
+      "raceNumber": 6,
+      "raceName": "Knicks Go Stakes Dirt Route",
+      "surface": "dirt",
+      "distance": "route",
+      "aHorses": [
+        4
+      ],
+      "bHorses": [
+        2,
+        6,
+        10
+      ],
+      "cHorses": [],
+      "winBet": 4,
+      "longshot": 10,
+      "notes": "First a few singles here, as this horse just stands out to me on run style, breeding, and connections. 2 may go off favored but mom was a turf horse and that could be the difference here. Could not make a case for any of the long-shots, chalk heavy here in a low value race."
+    },
+    {
+      "raceNumber": 7,
+      "raceName": "Distaff Mile Turf Route",
+      "surface": "turf",
+      "distance": "route",
+      "aHorses": [
+        4
+      ],
+      "bHorses": [
+        8,
+        9,
+        7
+      ],
+      "cHorses": [],
+      "winBet": 4,
+      "longshot": 9,
+      "notes": "This horse has everything I'm looking for and not sure if she will go off favored. She has the best turf mare in the field and is making first start at 4 years old where a lot of improvement in normal developing horses should be happening. If she doesn't show up, I think there are only a couple others who could potentially win."
+    },
+    {
+      "raceNumber": 8,
+      "raceName": "Pat Day Mile Dirt Route",
+      "surface": "dirt",
+      "distance": "route",
+      "aHorses": [
+        6,
+        1
+      ],
+      "bHorses": [],
+      "cHorses": [
+        8,
+        7,
+        4
+      ],
+      "winBet": 6,
+      "longshot": 8,
+      "notes": "Unfortunately landed on the 2 chalks here, there just isn't any value in this race that historically has longshot prices. I would be shocked if one of these 2 horses does not win. 8 is a longer priced horse with a nice pattern coming into the race that could produce a new top effort."
+    },
+    {
+      "raceNumber": 9,
+      "raceName": "American Stakes Turf Route",
+      "surface": "turf",
+      "distance": "route",
+      "aHorses": [
+        4
+      ],
+      "bHorses": [
+        12,
+        3,
+        13,
+        10
+      ],
+      "cHorses": [
+        1,
+        14,
+        6
+      ],
+      "winBet": 4,
+      "longshot": 13,
+      "notes": "I normally don't like 2yr old turf stakes winners running back at 3 but this favorite has shown a strong improvement at 3 and has figures that lay over the field. That said, this is a large field of young, improving horses, and a surprise winner is certainly possible. Complete chaos underneath if the 6 does not show up. Of the others 13 has a very nice turf mare and solid pattern if he can navigate a trip from the outside."
+    },
+    {
+      "raceNumber": 10,
+      "raceName": "Churchill Downs Stakes Dirt Sprint",
+      "surface": "dirt",
+      "distance": "sprint",
+      "aHorses": [
+        1,
+        5,
+        2
+      ],
+      "bHorses": [
+        7,
+        8,
+        9
+      ],
+      "cHorses": [],
+      "winBet": 1,
+      "longshot": 9,
+      "notes": "This is my first full fade of a likely favorite in the 6, his last effort was gigantic and should produce a bounce in this race, especially given the pace pressure he will see. The 1 has a big figure to run back to 3 races ago and trainer and sire of this horse are on fire. 5 beat him last time, but I like his chances to turn the tide here. The Japanese horse is interesting here and if the pace completely melts down the 9 is a mega longshot who could pick up the pieces late."
+    },
+    {
+      "raceNumber": 11,
+      "raceName": "Old Forrester Stakes Turf Route",
+      "surface": "turf",
+      "distance": "route",
+      "aHorses": [
+        6,
+        7,
+        1
+      ],
+      "bHorses": [
+        3,
+        5,
+        10
+      ],
+      "cHorses": [],
+      "winBet": 6,
+      "longshot": 7,
+      "notes": "Historically this race is the bane of my existence and very rarely can get it right. I saw no knocks on the favorite and he is lightly raced and has no excuse not to get back to his top effort here. 7 is an older horse who nearly won this race last year despite racing on a dead rail. 1 needs to improve to win, but the breeding is there and should get a ground-saving trip."
+    },
+    {
+      "raceNumber": 12,
+      "raceName": "Kentucky Derby Dirt Route",
+      "surface": "dirt",
+      "distance": "route",
+      "aHorses": [
+        18,
+        15,
+        10,
+        12
+      ],
+      "bHorses": [
+        6,
+        14,
+        11
+      ],
+      "cHorses": [],
+      "winBet": 18,
+      "longshot": 10,
+      "notes": "18 and 15 are interchangeable for me here and may be odds dependant at post time. At 10-1 or better 15 will be hard to resist, but gun to my head I'm picking 18 here. 18 handicaps as best chance to win based on existing races, with a small chance to bounce off his last effort. 15 is definitely the horse most likely to improve here today, he is lightly raced and hasn't shown everything yet. 12 is the talk of the grounds as the best workout horse and couldn't be surprised if he wins. For a longshot I like the Japanese 10 who actually has the top rated dam-side pedigree for stamina, yet shows some stalking speed during races."
+    }
+  ]
+}

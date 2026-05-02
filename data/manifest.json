@@ -1,5 +1,10 @@
 [
   {
+    "file": "data/2026-kentucky-derby.json",
+    "label": "2026 Kentucky Derby",
+    "date": "2026-05-02"
+  },
+  {
     "file": "data/2024-oaks-day.json",
     "label": "2024 Oaks Day",
     "date": "2024-05-03"
